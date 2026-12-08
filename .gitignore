@@ -1,0 +1,49 @@
+# Manage only the three simulation projects in this workspace.
+/*
+!/.gitignore
+!/inet/
+!/simu5G/
+!/tt-5g/
+
+# OMNeT++ build products and simulation results (at any depth).
+**/out/
+**/results/
+**/results-*/
+*.sca
+*.vec
+*.vci
+*.elog
+*.sna
+*.log
+*.cmdenv-log
+.cmdenv-log
+.qtenvrc*
+.qtenv.ini
+*.o
+*.obj
+*.dll
+*.dll.a
+*.so
+*.dylib
+*.a
+*.lib
+*.exe
+*.pdb
+lib*.def
+**/src/Makefile
+*_m.cc
+*_m.h
+*_sm.cc
+*_sm.h
+precompiled_*.h.*
+
+# Local IDE state and Python caches.
+**/.settings/
+**/__pycache__/
+*.pyc
+*.bak
+*~
+
+# Keep the adapted Simu5G IDE project descriptors.
+!simu5G/.project
+!simu5G/.cproject

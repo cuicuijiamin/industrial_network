@@ -1,0 +1,6 @@
+MSGC:=$(MSGC) --msg6
+CXXFLAGS += -std=c++17
+
+ifeq ($(PLATFORM),win32.x86_64)
+LIBS += -lws2_32
+endif

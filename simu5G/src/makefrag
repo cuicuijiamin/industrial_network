@@ -1,0 +1,11 @@
+# Simu5G uses C++17 library types such as std::optional in its public headers.
+CXXFLAGS += -std=c++17
+
+#
+# on Windows we have to link with the winsock2 library as it is no longer added
+# to the omnetpp system libraries by default (as of OMNeT++ 5.1)
+#
+ifeq ($(PLATFORM),win32.x86_64)
+  LDFLAGS += -lws2_32
+  LDFLAGS += -Wl,-Xlink=-force:multiple
+endif

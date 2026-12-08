@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+inet_root=$(cd "${INET_ROOT:-"$(dirname "$0")/../../inet"}" && pwd)
+simu5g_root=$(cd "${SIMU5G_ROOT:-"$(dirname "$0")/../../simu5G"}" && pwd)
+cd "$(dirname "$0")"
+export PATH="$inet_root/src:$simu5g_root/src:$PATH"
+export LD_LIBRARY_PATH="$inet_root/src:$simu5g_root/src:${LD_LIBRARY_PATH:-}"
+if [ "$#" -eq 0 ]; then
+    set -- -c Normal
+fi
+exec opp_run -u Cmdenv -n ".;../src;$inet_root/src;$simu5g_root/src;$simu5g_root/simulations" \
+    -l "$inet_root/src/INET" -l "$simu5g_root/src/simu5g" -l "../src/tt_5g" "$@"

@@ -1,0 +1,9 @@
+/out/
+/src/Makefile
+/src/tt5g/*_m.cc
+/src/tt5g/*_m.h
+/src/libtt_5g*
+/simulations/results/
+/schedule_test
+/schedule_test.exe
+__pycache__/
